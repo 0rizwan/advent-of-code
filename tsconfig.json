@@ -23,6 +23,6 @@
   },
   "include": [
     "years/**/*.ts",
-    "src/**/*.ts"
+    "utils/*.ts"
   ]
 }

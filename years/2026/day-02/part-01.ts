@@ -1,12 +1,9 @@
-import { readFileSync } from 'node:fs';
-
-function readInput(): string {
-    const fileUrl = new URL('./input.txt', import.meta.url);
-    return readFileSync(fileUrl, 'utf-8').trim();
-}
+import { readInput } from "../../../utils/input.js";
 
 function solve(): void {
-    const instructions = readInput();
+    const instructions = readInput(
+        new URL("./input.txt", import.meta.url)
+    );
     type Color = "r" | "o" | "y" | "g" | "b" | "v";
     const colorPositions: Record<Color, number> = {
         r: 0,

@@ -1,16 +1,9 @@
 
-import { readFileSync } from 'node:fs';
-
-function readInput(): number[] {
-    const fileUrl = new URL('./input.txt', import.meta.url);
-    const data = readFileSync(fileUrl, 'utf-8');
-
-    return data.trim().split(/\r?\n/).map(Number);
-}
+import { readNumbers } from '../../../utils/input.js';
 
 function getNumberFrequency(numbers: number[]): Map<number, number> {
     const frequency = new Map<number, number>();
-
+    
     for (const number of numbers) {
         frequency.set(number, (frequency.get(number) ?? 0) + 1);
     }
@@ -34,7 +27,9 @@ function multiplyNumbers(entries: [number, number][]): number {
 }
 
 function solve(): void {
-    const numbers = readInput();
+    const numbers = readNumbers(
+        new URL('./input.txt', import.meta.url)
+    );
     const frequency = getNumberFrequency(numbers);
 
     const mostFrequent = getTopThree(frequency, 'most');

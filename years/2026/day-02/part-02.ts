@@ -1,11 +1,4 @@
-
-import { readFileSync } from 'node:fs';
-
-
-function readInput(): string {
-    const fileUrl = new URL('./input.txt', import.meta.url);
-    return readFileSync(fileUrl, 'utf-8').trim();
-}
+import { readInput } from "../../../utils/input.js";
 
 type Color = "r" | "o" | "y" | "g" | "b" | "v";
 const colorPositions: Record<Color, number> = {
@@ -46,7 +39,9 @@ function getBestInstruction(
 }
 
 function solve(): void {
-    const instructions = readInput();
+    const instructions = readInput(
+        new URL("./input.txt", import.meta.url)
+    );
     const frequency = new Map<Color, number>();
 
     for (const instruction of instructions) {
