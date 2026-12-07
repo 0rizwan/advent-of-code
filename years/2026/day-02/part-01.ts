@@ -7,8 +7,8 @@ function readInput(): string {
 
 function solve(): void {
     const instructions = readInput();
-
-    const colorPositions: Record<string, number> = {
+    type Color = "r" | "o" | "y" | "g" | "b" | "v";
+    const colorPositions: Record<Color, number> = {
         r: 0,
         o: 1,
         y: 2,
@@ -21,13 +21,13 @@ function solve(): void {
     let totalDistance = 0;
 
     for (const instruction of instructions) {
-        const targetPosition = colorPositions[instruction];
+        const targetPosition = colorPositions[instruction as Color];
         const steps = (targetPosition - currentPosition + 6) % 6 || 6;
         totalDistance += steps;
         currentPosition = targetPosition;
     }
 
-    console.log(totalDistance);
+    console.log("Part 1:", totalDistance);
 }
 
 solve();
