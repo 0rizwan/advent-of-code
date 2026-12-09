@@ -25,7 +25,7 @@ function getTreesByRow(input: string[]): number[][] {
         }
         treesByRow.push(treeColumns);
     }
-    
+
     return treesByRow;
 }
 
@@ -68,10 +68,7 @@ function isValidSquare(
     topRight: Coordinate,
     coordinateSet: Set<string>
 ): boolean {
-    const [bottomLeft, bottomRight] = calculateBottomCorners(
-        topLeft,
-        topRight
-    );
+    const [bottomLeft, bottomRight] = calculateBottomCorners(topLeft, topRight);
 
     const isBottomLeftExist = coordinateSet.has(
         `${bottomLeft[0]},${bottomLeft[1]}`
