@@ -89,8 +89,8 @@ function countSquares(treeCoordinates: Coordinate[]): number {
 
                 // Check whether both remaining corners contain trees
                 if (
-                    !coordinateSet.has(`${C[0]},${C[1]}`) ||
-                    !coordinateSet.has(`${D[0]},${D[1]}`)
+                    coordinateSet.has(`${C[0]},${C[1]}`) &&
+                    coordinateSet.has(`${D[0]},${D[1]}`)
                 ) {
                     // Store all four corners as a unique square
                     const corners = [A, B, C, D].sort((a, b) => {
